@@ -5,7 +5,7 @@ $title = Flux::message('ServerStatusTitle');
 $cache = FLUX_DATA_DIR.'/tmp/ServerStatus.cache';
 
 if (file_exists($cache) && (time() - filemtime($cache)) < (Flux::config('ServerStatusCache') * 60)) {
-	$serverStatus = unserialize(file_get_contents($cache));
+	$serverStatus = unserialize(file_get_contents($cache), array('allowed_classes' => false));
 }
 else {
 	$serverStatus = array();
